@@ -3,26 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Pierre Vernimmen · Optimization · UCLouvain</title>
+
   <meta
     name="description"
-    content="Academic homepage of Pierre Vernimmen, PhD student in applied mathematics and optimization at UCLouvain."
+    content="Pierre Vernimmen, PhD student in applied mathematics at UCLouvain. Worst-case analysis and design of first-order optimization methods: performance estimation, inexact and accelerated gradient methods."
+  />
+  <meta name="author" content="Pierre Vernimmen" />
+  <link rel="canonical" href="https://verpierre.github.io/" />
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12171a" media="(prefers-color-scheme: dark)" />
+
+  <!-- Link previews (Slack, LinkedIn, Mastodon, …) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Pierre Vernimmen" />
+  <meta property="og:title" content="Pierre Vernimmen · Optimization · UCLouvain" />
+  <meta
+    property="og:description"
+    content="PhD student at UCLouvain working on the worst-case analysis and design of first-order optimization methods."
+  />
+  <meta property="og:url" content="https://verpierre.github.io/" />
+  <meta property="og:image" content="https://verpierre.github.io/photo.jpg" />
+  <meta property="profile:first_name" content="Pierre" />
+  <meta property="profile:last_name" content="Vernimmen" />
+  <meta name="twitter:card" content="summary" />
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e5d72'/%3E%3Cpath d='M12 16 L24 30 L33 37 L41 42 L47 45 L52 47' fill='none' stroke='%23fbefe2' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='47' r='4.5' fill='%23e9a467'/%3E%3C/svg%3E"
   />
 
-  <title>Pierre Vernimmen</title>
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pierre Vernimmen",
+    "url": "https://verpierre.github.io/",
+    "image": "https://verpierre.github.io/photo.jpg",
+    "email": "mailto:pierre.vernimmen@uclouvain.be",
+    "jobTitle": "PhD student in applied mathematics",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "UCLouvain",
+      "url": "https://www.uclouvain.be/"
+    },
+    "knowsAbout": [
+      "Mathematical optimization",
+      "Performance estimation problems",
+      "First-order methods",
+      "Semidefinite programming"
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=hHmbq3EAAAAJ",
+      "https://www.alphaxiv.org/@pierre-vernimmen",
+      "https://orcid.org/0009-0004-9578-6823",
+      "https://github.com/Verpierre"
+    ]
+  }
+  </script>
 
   <style>
     :root {
       --bg: #f7f5ef;
       --paper: #ffffff;
+      --card: rgba(255, 255, 255, 0.91);
+      --header-bg: rgba(255, 255, 255, 0.92);
       --text: #232323;
       --muted: #666666;
       --accent: #2e5d72;
       --accent-dark: #214555;
       --accent-soft: #e8f0f3;
+      --on-accent: #ffffff;
+      --warm: #b65f1e;
       --warm-soft: #fbefe2;
       --border: #dedbd2;
       --shadow: rgba(35, 35, 35, 0.07);
+      --glow-1: rgba(46, 93, 114, 0.12);
+      --glow-2: rgba(251, 239, 226, 0.95);
+      --person-top: #ffffff;
+      --person-bottom: #fbfbf8;
       --max-width: 1040px;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12171a;
+        --paper: #1a2125;
+        --card: rgba(26, 33, 37, 0.92);
+        --header-bg: rgba(18, 23, 26, 0.88);
+        --text: #e6e3db;
+        --muted: #a2a9ab;
+        --accent: #8ec5da;
+        --accent-dark: #b9deeb;
+        --accent-soft: rgba(142, 197, 218, 0.13);
+        --on-accent: #0e1a1f;
+        --warm: #e9a467;
+        --warm-soft: rgba(233, 164, 103, 0.12);
+        --border: #2b353a;
+        --shadow: rgba(0, 0, 0, 0.35);
+        --glow-1: rgba(142, 197, 218, 0.08);
+        --glow-2: rgba(233, 164, 103, 0.05);
+        --person-top: #1d252a;
+        --person-bottom: #1a2125;
+      }
     }
 
     * {
@@ -31,24 +119,16 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
     }
 
     body {
       margin: 0;
       color: var(--text);
       background:
-        radial-gradient(
-          circle at top left,
-          rgba(46, 93, 114, 0.12),
-          transparent 30rem
-        ),
-        radial-gradient(
-          circle at 95% 10%,
-          rgba(251, 239, 226, 0.95),
-          transparent 22rem
-        ),
+        radial-gradient(circle at top left, var(--glow-1), transparent 30rem),
+        radial-gradient(circle at 95% 10%, var(--glow-2), transparent 22rem),
         var(--bg);
-
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.65;
     }
@@ -63,11 +143,16 @@
       text-decoration: underline;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -76,18 +161,11 @@
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 0.85rem 1.2rem;
-
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+      font-family: var(--sans);
     }
 
     nav .name {
@@ -101,8 +179,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 0.9rem;
-
+      gap: 0.85rem;
       font-size: 0.95rem;
     }
 
@@ -111,6 +188,8 @@
       margin: 0 auto;
       padding: 2.8rem 1.2rem 4rem;
     }
+
+    /* ---------- Hero ---------- */
 
     .hero {
       display: grid;
@@ -124,28 +203,18 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-
       margin-bottom: 0.85rem;
       padding: 0.25rem 0.65rem;
-
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+      font-family: var(--sans);
       font-size: 0.88rem;
       font-weight: 650;
     }
 
     .hero h1 {
       margin: 0 0 0.75rem;
-
       font-size: clamp(2.25rem, 4vw, 3.55rem);
       line-height: 1.04;
       font-weight: 760;
@@ -155,14 +224,7 @@
     .subtitle {
       margin-bottom: 1.15rem;
       color: var(--muted);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+      font-family: var(--sans);
       font-size: 1.09rem;
     }
 
@@ -173,24 +235,19 @@
 
     .photo-card {
       justify-self: end;
-
       width: 235px;
       padding: 0.55rem;
-
       border: 1px solid var(--border);
       border-radius: 24px;
-
-      background: rgba(255, 255, 255, 0.84);
+      background: var(--card);
       box-shadow: 0 14px 35px var(--shadow);
     }
 
     .photo-card img {
       display: block;
       width: 100%;
-
       aspect-ratio: 4 / 5;
       object-fit: cover;
-
       border-radius: 18px;
     }
 
@@ -198,30 +255,19 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.7rem;
-
       margin-top: 1.45rem;
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+      font-family: var(--sans);
     }
 
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-
       padding: 0.56rem 0.88rem;
-
       border: 1px solid var(--accent);
       border-radius: 999px;
-
       background: var(--accent);
-      color: white;
-
+      color: var(--on-accent);
       font-size: 0.94rem;
       font-weight: 650;
     }
@@ -236,22 +282,20 @@
       color: var(--accent);
     }
 
+    /* ---------- Sections ---------- */
+
     section {
       margin-bottom: 1.15rem;
       padding: 1.6rem;
-
       border: 1px solid var(--border);
       border-radius: 22px;
-
-      background: rgba(255, 255, 255, 0.91);
+      background: var(--card);
       box-shadow: 0 10px 30px var(--shadow);
     }
 
     h2 {
       margin: 0 0 1rem;
-
       color: var(--accent);
-
       font-size: 1.46rem;
       line-height: 1.2;
       letter-spacing: -0.015em;
@@ -284,7 +328,6 @@
     .item {
       padding-bottom: 1.05rem;
       margin-bottom: 1.05rem;
-
       border-bottom: 1px solid var(--border);
     }
 
@@ -299,118 +342,391 @@
       line-height: 1.35;
     }
 
+    .item-title a {
+      color: var(--text);
+    }
+
+    .item-title a:hover {
+      color: var(--accent);
+    }
+
     .item-meta {
       margin-top: 0.15rem;
       color: var(--muted);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+      font-family: var(--sans);
       font-size: 0.92rem;
     }
 
-    .item-links {
-      margin-top: 0.35rem;
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-      font-size: 0.92rem;
+    .takeaway {
+      margin: 0.5rem 0 0.55rem;
+      padding-left: 0.8rem;
+      border-left: 3px solid var(--accent-soft);
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-
       margin-top: 0.85rem;
     }
 
     .tag {
       padding: 0.25rem 0.58rem;
-
       border-radius: 999px;
-
       background: var(--accent-soft);
       color: var(--accent-dark);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+      font-family: var(--sans);
       font-size: 0.84rem;
       font-weight: 650;
     }
+
+    .pub-note {
+      margin-top: 1.4rem;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.93rem;
+    }
+
+    /* ---------- News ---------- */
+
+    .news {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .news li {
+      display: grid;
+      grid-template-columns: 7.2rem minmax(0, 1fr);
+      gap: 1rem;
+      margin: 0;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .news li:last-child {
+      border-bottom: 0;
+    }
+
+    .news time,
+    .dated time {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--accent-dark);
+      padding-top: 0.12rem;
+    }
+
+    /* ---------- People ---------- */
 
     .people-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.85rem;
-
       margin-top: 1rem;
     }
 
     .person-card {
       padding: 1rem;
-
       border: 1px solid var(--border);
       border-radius: 18px;
-
-      background: linear-gradient(180deg, #ffffff, #fbfbf8);
+      background: linear-gradient(180deg, var(--person-top), var(--person-bottom));
     }
 
     .person-role {
       margin-top: 0.1rem;
       color: var(--muted);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+      font-family: var(--sans);
       font-size: 0.9rem;
     }
 
-    .small-note {
+    /* ---------- Publications ---------- */
+
+    .pub-group {
+      margin: 1.7rem 0 0.75rem;
       color: var(--muted);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-      font-size: 0.93rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
     }
+
+    .pub-group:first-of-type {
+      margin-top: 0.4rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+      font-family: var(--sans);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.16rem 0.62rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .chip.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 650;
+    }
+
+    .chip.viz-link {
+      border-color: var(--warm);
+      color: var(--warm);
+    }
+
+    .bibtex {
+      position: relative;
+      margin: 0.6rem 0 0;
+      padding: 0.8rem 0.9rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .bibtex[hidden] {
+      display: none;
+    }
+
+    .bibtex .copy {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+    }
+
+    /* ---------- Talks / teaching lists ---------- */
+
+    .dated {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dated li {
+      display: grid;
+      grid-template-columns: 7.2rem minmax(0, 1fr);
+      gap: 1rem;
+      margin: 0;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dated li:last-child {
+      border-bottom: 0;
+    }
+
+    .dated .what {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Visuals ---------- */
+
+    .viz {
+      margin: 1.1rem 0 0;
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--paper);
+    }
+
+    .viz-kicker {
+      color: var(--warm);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .viz h3 {
+      margin: 0.15rem 0 0.45rem;
+      font-size: 1.18rem;
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 0.7rem;
+    }
+
+    .viz-panel-title {
+      margin-bottom: 0.3rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+
+    .viz canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+      touch-action: manipulation;
+    }
+
+    .viz canvas.clickable {
+      cursor: crosshair;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin-top: 0.45rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 1.3rem;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+      border-top: 3px solid var(--accent);
+    }
+
+    .sw.warm { border-top-color: var(--warm); }
+    .sw.muted { border-top: 2px dashed var(--muted); }
+    .sw.text { border-top: 2px dashed var(--text); }
+    .sw.dotted { border-top: 2px dotted var(--warm); }
+    .sw.disk {
+      width: 0.85rem;
+      height: 0.85rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      background: var(--accent-soft);
+    }
+
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1.15rem;
+      margin-top: 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+    }
+
+    .viz-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .viz-controls input[type="range"] {
+      width: 9rem;
+      accent-color: var(--accent);
+    }
+
+    .viz-controls .out {
+      min-width: 3.4rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viz-controls select {
+      padding: 0.25rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .btn-small {
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .btn-small.solid {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-small[aria-pressed="true"] {
+      background: var(--accent-soft);
+    }
+
+    .btn-group {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .viz-readout {
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viz-notes {
+      margin: 0.85rem 0 0;
+      font-size: 0.98rem;
+    }
+
+    .viz-notes li {
+      margin-bottom: 0.3rem;
+    }
+
+    .viz-source {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+    }
+
+    /* ---------- Footer ---------- */
 
     footer {
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 1.5rem 1.2rem 2.5rem;
-
       color: var(--muted);
-
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+      font-family: var(--sans);
       font-size: 0.9rem;
     }
 
@@ -456,15 +772,36 @@
       }
 
       .two-columns,
-      .people-grid {
+      .people-grid,
+      .viz-grid {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 600px) {
+      section {
+        padding: 1.2rem;
+      }
+
+      .viz {
+        padding: 0.85rem;
+      }
+
+      .news li,
+      .dated li {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+
       .footer-content {
         flex-direction: column;
         align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -481,9 +818,11 @@
 
       <div class="links">
         <a href="#about">About</a>
+        <a href="#news">News</a>
         <a href="#research">Research</a>
-        <a href="#people">People</a>
+        <a href="#visuals">Visuals</a>
         <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
         <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
       </div>
@@ -523,26 +862,33 @@
           My main tools are Performance Estimation Problems, Lyapunov analysis,
           semidefinite programming, and computer-assisted proofs. I mostly work
           on smooth (strongly) convex optimization, exact and inexact gradient
-          methods, and accelerated schemes. I am also interested in stochastic
-          optimization, and their practical implementations.
+          methods, accelerated schemes, and step-size design. I am also
+          interested in stochastic optimization and its practical
+          implementations.
         </p>
 
         <div class="buttons">
 
-          <a
-            class="button"
-            href="mailto:pierre.vernimmen@uclouvain.be"
-          >
+          <a class="button" href="mailto:pierre.vernimmen@uclouvain.be">
             Email me
           </a>
 
           <a
             class="button secondary"
-            href="https://scholar.google.com/citations?user=hHmbq3EAAAAJ&hl=fr"
+            href="https://scholar.google.com/citations?user=hHmbq3EAAAAJ&amp;hl=fr"
             target="_blank"
             rel="noopener"
           >
             Google Scholar
+          </a>
+
+          <a
+            class="button secondary"
+            href="https://www.alphaxiv.org/@pierre-vernimmen"
+            target="_blank"
+            rel="noopener"
+          >
+            alphaXiv
           </a>
 
           <a
@@ -563,10 +909,7 @@
             GitHub
           </a>
 
-          <a
-            class="button secondary"
-            href="cv.pdf"
-          >
+          <a class="button secondary" href="cv.pdf">
             CV
           </a>
 
@@ -576,15 +919,78 @@
 
 
       <div class="photo-card">
-
-        <img
-          src="photo.jpg"
-          alt="Portrait of Pierre Vernimmen"
-        />
-
+        <img src="photo.jpg" alt="Portrait of Pierre Vernimmen" width="235" height="294" />
       </div>
 
     </div>
+
+
+    <!-- NEWS -->
+    <section id="news">
+
+      <h2>
+        News
+      </h2>
+
+      <ul class="news">
+
+        <li>
+          <time datetime="2026-12">Dec 2026</time>
+          <span>
+            Poster at
+            <a href="https://neurips.cc/virtual/2026/workshop/137528" target="_blank" rel="noopener">OPT 2026</a>,
+            the NeurIPS workshop on Optimization for Machine Learning (Sydney, 11 December), on our paper
+            <a href="https://www.alphaxiv.org/abs/2609.05710" target="_blank" rel="noopener">“Can acceleration in
+            gradient-norm minimization be anytime?”</a>
+          </span>
+        </li>
+
+        <li>
+          <time datetime="2026-11-17">Nov 2026</time>
+          <span>
+            Talk at <a href="https://fondation-hadamard.fr/en/our-programs/thematic-programs/pgmohome/pgmodays/" target="_blank" rel="noopener">PGMO Days 2026</a>
+            (EDF Lab Paris-Saclay, Palaiseau) on whether acceleration in gradient-norm
+            minimization can be anytime.
+          </span>
+        </li>
+
+        <li>
+          <time datetime="2026-11-16">Nov 2026</time>
+          <span>
+            New preprint with François Glineur, Baptiste Goujaud and Adrien Taylor on
+            <a href="https://www.alphaxiv.org/abs/2611.21611" target="_blank" rel="noopener">limited-memory
+            first-order methods and H-duality</a>.
+          </span>
+        </li>
+
+        <li>
+          <time datetime="2026-07">Jul 2026</time>
+          <span>
+            Talk at EUROPT 2026 in Linz on step-size design through bounded-distance PEPs,
+            after presenting the same work at the SIAM Conference on Optimization (OP26) in Edinburgh in June.
+          </span>
+        </li>
+
+        <li>
+          <time datetime="2026-02">Feb–Apr 2026</time>
+          <span>
+            Visiting PhD student in the Sierra team at Inria Paris, hosted by
+            Adrien Taylor and Baptiste Goujaud.
+          </span>
+        </li>
+
+        <li>
+          <time datetime="2026-01">Jan 2026</time>
+          <span>
+            Our MCO 2025 paper on the robustness of long-step and accelerated methods is
+            <a href="https://doi.org/10.1007/978-3-032-08381-4_28" target="_blank" rel="noopener">published</a>
+            in Springer’s Lecture Notes in Networks and Systems.
+          </span>
+        </li>
+
+      </ul>
+
+    </section>
 
 
     <!-- ABOUT -->
@@ -597,7 +1003,7 @@
       <p>
         I am a PhD student in applied mathematics at UCLouvain, in the
         Institute of Information and Communication Technologies, Electronics
-        and Applied Mathematics. My research sits at the intersection of
+        and Applied Mathematics (ICTEAM). My research sits at the intersection of
         mathematical optimization, numerical analysis, and semidefinite
         programming.
       </p>
@@ -608,6 +1014,47 @@
         many possible convergence measures, and a lot of interesting mathematics
         hiding behind the constants.
       </p>
+
+      <h3 id="people">
+        People
+      </h3>
+
+      <p>
+        I am supervised by
+        <a href="https://perso.uclouvain.be/francois.glineur/" target="_blank" rel="noopener">François Glineur</a>.
+        I also work with
+        <a href="https://adrientaylor.github.io/" target="_blank" rel="noopener">Adrien Taylor</a>
+        and
+        <a href="https://bgoujaud.github.io/" target="_blank" rel="noopener">Baptiste Goujaud</a>
+        on topics related to Performance Estimation, first-order methods,
+        and worst-case analysis. From February to April 2026, I visited the Sierra
+        team at Inria Paris, hosted by Adrien Taylor and Baptiste Goujaud.
+      </p>
+
+      <div class="people-grid">
+
+        <div class="person-card">
+          <a href="https://perso.uclouvain.be/francois.glineur/" target="_blank" rel="noopener">
+            <strong>François Glineur</strong>
+          </a>
+          <div class="person-role">PhD supervisor · UCLouvain</div>
+        </div>
+
+        <div class="person-card">
+          <a href="https://adrientaylor.github.io/" target="_blank" rel="noopener">
+            <strong>Adrien Taylor</strong>
+          </a>
+          <div class="person-role">Collaborator · Inria Grenoble</div>
+        </div>
+
+        <div class="person-card">
+          <a href="https://bgoujaud.github.io/" target="_blank" rel="noopener">
+            <strong>Baptiste Goujaud</strong>
+          </a>
+          <div class="person-role">Collaborator · Télécom SudParis</div>
+        </div>
+
+      </div>
 
     </section>
 
@@ -634,144 +1081,240 @@
         clean analytical arguments.
       </p>
 
-      <div
-        class="tag-list"
-        aria-label="Research keywords"
-      >
+      <p>
+        More recently, I have been asking what acceleration can and cannot
+        achieve when the number of iterations is not known in advance, how much
+        memory a first-order method really needs, and how to design step sizes
+        directly from performance estimation problems.
+      </p>
 
-        <span class="tag">
-          Performance Estimation Problems
-        </span>
-
-        <span class="tag">
-          First-order methods
-        </span>
-
-        <span class="tag">
-          Lyapunov analysis
-        </span>
-
-        <span class="tag">
-          Inexact gradients
-        </span>
-
-        <span class="tag">
-          Gradient-norm guarantees
-        </span>
-
-        <span class="tag">
-          Stochastic optimization
-        </span>
-
-        <span class="tag">
-          Semidefinite programming
-        </span>
-
+      <div class="tag-list" role="group" aria-label="Research keywords">
+        <span class="tag">Performance Estimation Problems</span>
+        <span class="tag">First-order methods</span>
+        <span class="tag">Accelerated methods</span>
+        <span class="tag">Step-size design</span>
+        <span class="tag">Lyapunov analysis</span>
+        <span class="tag">Inexact gradients</span>
+        <span class="tag">Gradient-norm guarantees</span>
+        <span class="tag">Limited-memory methods</span>
+        <span class="tag">Stochastic optimization</span>
+        <span class="tag">Semidefinite programming</span>
       </div>
 
     </section>
 
 
-    <!-- PEOPLE -->
-    <section id="people">
+    <!-- VISUALS -->
+    <section id="visuals">
 
       <h2>
-        People
+        Visuals &amp; simulations
       </h2>
 
       <p>
-        I am supervised by
-        <a
-          href="https://perso.uclouvain.be/francois.glineur/"
-          target="_blank"
-          rel="noopener"
-        >
-          François Glineur
-        </a>.
-
-        I also work with
-        <a
-          href="https://adrientaylor.github.io/"
-          target="_blank"
-          rel="noopener"
-        >
-          Adrien Taylor
-        </a>
-
-        and
-
-        <a
-          href="https://bgoujaud.github.io/"
-          target="_blank"
-          rel="noopener"
-        >
-          Baptiste Goujaud
-        </a>
-
-        on topics related to Performance Estimation, first-order methods,
-        and worst-case analysis.
+        Small interactive figures built on my papers. The worst-case curves are
+        exact performance estimation values computed with
+        <a href="https://github.com/PerformanceEstimation/PEPit" target="_blank" rel="noopener">PEPit</a>
+        (precomputed with <a href="visuals/compute_pep_data.py">this script</a>);
+        the trajectories are simulated live in your browser.
       </p>
 
+      <noscript>
+        <p class="small-note">These figures need JavaScript.</p>
+      </noscript>
 
-      <div class="people-grid">
+      <!-- Figure 1: relatively inexact gradient descent -->
+      <figure class="viz" id="viz-inexact" aria-labelledby="viz-inexact-title">
 
-        <div class="person-card">
+        <div class="viz-kicker">Relatively inexact gradient descent</div>
+        <h3 id="viz-inexact-title">Every step lands somewhere in a disk</h3>
 
-          <a
-            href="https://perso.uclouvain.be/francois.glineur/"
-            target="_blank"
-            rel="noopener"
-          >
-            <strong>
-              François Glineur
-            </strong>
-          </a>
+        <p>
+          Instead of ∇f(x), the method only gets a direction d with
+          ‖d − ∇f(x)‖ ≤ δ‖∇f(x)‖, and moves to x − (h/L)d. So each step can end
+          anywhere in a disk (shaded), and an adversary picks the point. On the
+          right, the run is compared with the worst case over <em>all</em>
+          L-smooth convex functions and <em>all</em> admissible errors, computed
+          by solving a performance estimation problem.
+        </p>
 
-          <div class="person-role">
-            PhD supervisor
+        <div class="viz-grid">
+          <div>
+            <div class="viz-panel-title">Iterates on a smooth convex function (click to move x₀)</div>
+            <canvas class="field clickable" width="640" height="480" role="img"
+              aria-label="Contour plot of a smooth convex function with the iterates of relatively inexact gradient descent and, at each step, the disk of possible next iterates."></canvas>
+            <div class="legend">
+              <span><span class="sw disk"></span>possible next iterates</span>
+              <span><span class="sw muted"></span>exact gradient step</span>
+              <span><span class="sw warm"></span>actual step</span>
+            </div>
           </div>
-
+          <div>
+            <div class="viz-panel-title">min<sub>1≤i≤k</sub> ‖∇f(x<sub>i</sub>)‖² / (L (f(x₀) − f⋆)), log scale</div>
+            <canvas class="chart" width="560" height="480" role="img"
+              aria-label="Chart comparing the gradient norm along this run with the PEP worst-case guarantee, with and without gradient errors."></canvas>
+            <div class="legend">
+              <span><span class="sw"></span>worst case with errors δ (PEP)</span>
+              <span><span class="sw muted"></span>worst case, exact gradients (PEP)</span>
+              <span><span class="sw warm"></span>this run</span>
+            </div>
+          </div>
         </div>
 
-
-        <div class="person-card">
-
-          <a
-            href="https://adrientaylor.github.io/"
-            target="_blank"
-            rel="noopener"
-          >
-            <strong>
-              Adrien Taylor
-            </strong>
-          </a>
-
-          <div class="person-role">
-            Collaborator
-          </div>
-
+        <div class="viz-controls">
+          <label>δ
+            <input type="range" data-role="delta" aria-label="Relative error delta" />
+            <span class="out" data-role="delta-out"></span>
+          </label>
+          <label>h
+            <input type="range" data-role="h" aria-label="Step size h" />
+            <span class="out" data-role="h-out"></span>
+          </label>
+          <button type="button" class="btn-small" data-role="rec">★ Recommended h</button>
+          <label>Errors
+            <select data-role="adv" aria-label="How the errors are chosen">
+              <option value="greedy">adversarial (greedy)</option>
+              <option value="random">random</option>
+              <option value="exact">none (δ ignored)</option>
+            </select>
+          </label>
+          <label>Function
+            <select data-role="fun" aria-label="Test function">
+              <option value="huber">Huber + quadratic</option>
+              <option value="quad">ill-conditioned quadratic</option>
+            </select>
+          </label>
+          <span class="btn-group">
+            <button type="button" class="btn-small solid" data-role="play">Pause</button>
+            <button type="button" class="btn-small" data-role="step">Step</button>
+            <button type="button" class="btn-small" data-role="reset">Reset</button>
+          </span>
         </div>
 
+        <div class="viz-readout" data-role="readout" aria-live="polite"></div>
 
-        <div class="person-card">
+        <ul class="viz-notes">
+          <li>
+            Guarantees only exist for h &lt; 2/(1+δ): beyond that, the errors can make
+            gradient descent diverge, so the slider stops there.
+          </li>
+          <li>
+            The step marked ★ is the simple rule from the paper,
+            h(δ) = (3δ + 2 − √(4 − 3δ²)) / (2δ(δ + 1)), which does not depend on the
+            number of iterations and is close to the best constant step size.
+          </li>
+          <li>
+            “Adversarial (greedy)” picks, at each step, the point of the disk with the
+            largest f. It is a myopic adversary, so the run stays below the PEP curve,
+            which is a guarantee for every function and every sequence of errors.
+          </li>
+        </ul>
 
-          <a
-            href="https://bgoujaud.github.io/"
-            target="_blank"
-            rel="noopener"
-          >
-            <strong>
-              Baptiste Goujaud
-            </strong>
-          </a>
+        <p class="viz-source">
+          Paper:
+          <a href="https://www.alphaxiv.org/abs/2506.17145" target="_blank" rel="noopener">Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions</a>
+          (Neurocomputing, 2026).
+        </p>
 
-          <div class="person-role">
-            Collaborator
+      </figure>
+
+
+      <!-- Figure 2: anytime acceleration -->
+      <figure class="viz" id="viz-anytime" aria-labelledby="viz-anytime-title">
+
+        <div class="viz-kicker">Anytime acceleration</div>
+        <h3 id="viz-anytime-title">Acceleration only where you planned to stop</h3>
+
+        <p>
+          OGM-G drives ‖∇f(x<sub>N</sub>)‖² down at the optimal O(1/N²) rate, but only at
+          the horizon N it was tuned for; stop it earlier and its guarantee is poor.
+          Without knowing the horizon, a method can still do almost as well on
+          almost every N, but not on all of them: N·G<sub>N</sub> keeps coming back up
+          to ½ (its lim sup is at least ½), and the horizon-free schedule of
+          Rotaru et al. (2026) shows that ½ is the right constant.
+        </p>
+
+        <div class="viz-grid">
+          <div>
+            <div class="viz-panel-title">A one-sided Huber trap, chosen to hurt the most at this N</div>
+            <canvas class="trap" width="640" height="480" role="img"
+              aria-label="A one-dimensional Huber function with the iterates of the selected method; the threshold is chosen adversarially for the current iteration."></canvas>
+            <div class="legend">
+              <span><span class="sw"></span>quadratic part (x ≤ δ)</span>
+              <span><span class="sw muted"></span>linear plateau (x ≥ δ)</span>
+              <span><span class="sw warm"></span>iterates</span>
+            </div>
           </div>
-
+          <div>
+            <div class="viz-panel-title" data-role="chart-title">G<sub>N</sub> = worst-case ‖∇f(x<sub>N</sub>)‖² / (L (f(x₀) − f⋆)), log–log</div>
+            <canvas class="chart" width="560" height="480" role="img"
+              aria-label="Chart of the worst-case gradient norm, multiplied by N, for gradient descent, a horizon-free schedule and OGM-G tuned for a given horizon."></canvas>
+            <div class="legend">
+              <span><span class="sw muted"></span>GD, h = 1</span>
+              <span><span class="sw"></span>horizon-free GD (Rotaru et al.)</span>
+              <span><span class="sw warm"></span>OGM-G tuned for T</span>
+              <span><span class="sw dotted"></span>OGM-G at its own horizon</span>
+              <span><span class="sw text"></span>lower bound 1/(2N), i.e. N·G<sub>N</sub> = ½</span>
+            </div>
+          </div>
         </div>
 
-      </div>
+        <div class="viz-controls">
+          <label>Method
+            <select data-role="method" aria-label="Method shown in the trap">
+              <option value="ogmg">OGM-G tuned for T</option>
+              <option value="hi">horizon-free GD (Rotaru et al.)</option>
+              <option value="gd1">gradient descent, h = 1</option>
+            </select>
+          </label>
+          <label>T
+            <input type="range" data-role="T" min="1" max="30" step="1" value="16" aria-label="OGM-G horizon T" />
+            <span class="out" data-role="T-out"></span>
+          </label>
+          <label>N
+            <input type="range" data-role="N" min="1" max="30" step="1" value="1" aria-label="Iteration N" />
+            <span class="out" data-role="N-out"></span>
+          </label>
+          <span class="btn-group">
+            <button type="button" class="btn-small solid" data-role="play">Pause</button>
+          </span>
+          <span class="btn-group" role="group" aria-label="Chart scale">
+            <button type="button" class="btn-small" data-role="view-g" aria-pressed="true">G<sub>N</sub> (log–log)</button>
+            <button type="button" class="btn-small" data-role="view-ng" aria-pressed="false">N·G<sub>N</sub></button>
+          </span>
+        </div>
+
+        <div class="viz-readout" data-role="readout" aria-live="polite"></div>
+
+        <ul class="viz-notes">
+          <li>
+            The lower bound already holds in one dimension, on a one-sided Huber
+            function: quadratic up to a threshold δ, then linear. For each N, the left
+            panel picks the δ that makes ‖f′(x<sub>N</sub>)‖² / (f(x₀) − f⋆) largest: short
+            steps leave the iterates on the linear plateau, where the slope never
+            shrinks, while big jumps overshoot the minimizer into the quadratic part.
+          </li>
+          <li>
+            For the three methods shown, the one-dimensional trap already attains the
+            PEP worst case: the hollow marker on the right (the trap’s value) sits on the curve.
+          </li>
+          <li>
+            Here a method is a nonadaptive, linear-span first-order method; “horizon-free”
+            means its coefficients do not depend on N.
+          </li>
+          <li>
+            The paper also gives a horizon-free method whose best iterate so far
+            enjoys a uniform O(1/N²) guarantee.
+          </li>
+        </ul>
+
+        <p class="viz-source">
+          Paper:
+          <a href="https://www.alphaxiv.org/abs/2609.05710" target="_blank" rel="noopener">Can Acceleration in Gradient-Norm Minimization Be Anytime? Sharp Last-Iterate Limits in Smooth Convex Optimization</a>
+          (OPT 2026). OGM-G is due to Kim and Fessler (2021).
+        </p>
+
+      </figure>
 
     </section>
 
@@ -783,171 +1326,297 @@
         Publications and manuscripts
       </h2>
 
+      <h3 class="pub-group">Preprints and workshop papers</h3>
 
       <div class="item">
-
         <div class="item-title">
-          Worst-case convergence analysis of relatively inexact gradient
-          descent on smooth convex functions
+          <a href="https://www.alphaxiv.org/abs/2611.21611" target="_blank" rel="noopener">
+            Limited-memory first-order methods: identification, reconstruction,
+            H-duality and application to optimized methods
+          </a>
         </div>
-
         <div class="item-meta">
-          Pierre Vernimmen and François Glineur · Journal article ·
-          Neurocomputing, 2026
+          Pierre Vernimmen, François Glineur, Baptiste Goujaud and Adrien B. Taylor · Preprint, 2026
         </div>
-
-        <p>
-          A sharp worst-case analysis of gradient descent with relatively
-          inexact gradients on smooth convex functions, using the Performance
-          Estimation Problem framework.
+        <p class="takeaway">
+          How many vectors does a first-order method really need to store? Exactly
+          the minimum rank of a completion of the strictly lower-triangular part
+          of its coefficient matrix, a quantity that H-duality preserves. This
+          gives one-vector implementations of optimal methods for smooth strongly
+          convex problems.
         </p>
-
-        <div class="item-links">
-
-          <a
-            href="https://doi.org/10.1016/j.neucom.2025.131883"
-            target="_blank"
-            rel="noopener"
-          >
-            DOI
-          </a>
-
-          ·
-
-          <a
-            href="https://arxiv.org/abs/2506.17145"
-            target="_blank"
-            rel="noopener"
-          >
-            arXiv
-          </a>
-
-          ·
-
-          <a
-            href="https://research.dial.uclouvain.be/items/31cac6aa-ee4d-4ebc-8a1b-f0502be1b102"
-            target="_blank"
-            rel="noopener"
-          >
-            UCLouvain repository
-          </a>
-
+        <div class="chips">
+          <a class="chip primary" href="https://www.alphaxiv.org/abs/2611.21611" target="_blank" rel="noopener">alphaXiv</a>
+          <a class="chip" href="https://arxiv.org/abs/2611.21611" target="_blank" rel="noopener">arXiv</a>
+          <button class="chip" type="button" data-bib="bib-limited">BibTeX</button>
         </div>
-
+        <pre class="bibtex" id="bib-limited" hidden>@misc{vernimmen2026limited,
+  title         = {Limited-Memory First-Order Methods: Identification, Reconstruction, $H$-Duality and Application to Optimized Methods},
+  author        = {Vernimmen, Pierre and Glineur, Fran{\c{c}}ois and Goujaud, Baptiste and Taylor, Adrien B.},
+  year          = {2026},
+  eprint        = {2611.21611},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC}
+}</pre>
       </div>
 
-
       <div class="item">
-
         <div class="item-title">
-          Empirical and computer-aided robustness analysis of long-step and
-          accelerated methods in smooth convex optimization
-        </div>
-
-        <div class="item-meta">
-          Pierre Vernimmen and François Glineur · Conference paper ·
-          MCO 2025, France
-        </div>
-
-        <p>
-          A numerical and computer-assisted study of the robustness of long-step
-          and accelerated methods under relatively inexact gradients.
-        </p>
-
-        <div class="item-links">
-
-          <a
-            href="https://arxiv.org/abs/2506.09730"
-            target="_blank"
-            rel="noopener"
-          >
-            arXiv
+          <a href="https://www.alphaxiv.org/abs/2609.05710" target="_blank" rel="noopener">
+            Can acceleration in gradient-norm minimization be anytime? Sharp
+            last-iterate limits in smooth convex optimization
           </a>
-
         </div>
-
+        <div class="item-meta">
+          Pierre Vernimmen and François Glineur · OPT 2026, NeurIPS workshop on
+          Optimization for Machine Learning, Sydney
+        </div>
+        <p class="takeaway">
+          Not quite. Without knowing the horizon, near-1/N² rates are possible on
+          almost all horizons, but every method keeps a 1/N-type bound on
+          infinitely many of them, with a sharp constant of ½.
+        </p>
+        <div class="chips">
+          <a class="chip primary" href="https://www.alphaxiv.org/abs/2609.05710" target="_blank" rel="noopener">alphaXiv</a>
+          <a class="chip" href="https://arxiv.org/abs/2609.05710" target="_blank" rel="noopener">arXiv</a>
+          <a class="chip viz-link" href="#viz-anytime">Interactive figure</a>
+          <button class="chip" type="button" data-bib="bib-anytime">BibTeX</button>
+        </div>
+        <pre class="bibtex" id="bib-anytime" hidden>@misc{vernimmen2026anytime,
+  title         = {Can Acceleration in Gradient-Norm Minimization Be Anytime? Sharp Last-Iterate Limits in Smooth Convex Optimization},
+  author        = {Vernimmen, Pierre and Glineur, Fran{\c{c}}ois},
+  year          = {2026},
+  eprint        = {2609.05710},
+  archivePrefix = {arXiv},
+  note          = {OPT 2026: Optimization for Machine Learning (NeurIPS workshop)}
+}</pre>
       </div>
 
+      <h3 class="pub-group">Journal articles</h3>
 
       <div class="item">
-
         <div class="item-title">
-          Convergence analysis of an inexact gradient method on smooth convex
-          functions
+          <a href="https://www.alphaxiv.org/abs/2506.17145" target="_blank" rel="noopener">
+            Worst-case convergence analysis of relatively inexact gradient
+            descent on smooth convex functions
+          </a>
         </div>
-
         <div class="item-meta">
-          Pierre Vernimmen and François Glineur · Conference paper ·
-          ESANN 2024, Belgium
+          Pierre Vernimmen and François Glineur · Neurocomputing, vol. 660,
+          article 131883, 2026
         </div>
-
-        <p>
-          A conference paper on relatively inexact gradient descent for smooth
-          convex optimization.
+        <p class="takeaway">
+          The exact worst case of one step, computable bounds for several steps,
+          and a simple step-size rule h(δ) that is close to the best constant step
+          for a given level of relative inexactness.
         </p>
-
-        <div class="item-links">
-
-          <a
-            href="https://dial.uclouvain.be/pr/boreal/object/boreal%3A293029"
-            target="_blank"
-            rel="noopener"
-          >
-            UCLouvain repository
-          </a>
-
-          ·
-
-          <a
-            href="https://www.esann.org/sites/default/files/proceedings/2024/ES2024-171.pdf"
-            target="_blank"
-            rel="noopener"
-          >
-            Proceedings PDF
-          </a>
-
+        <div class="chips">
+          <a class="chip primary" href="https://www.alphaxiv.org/abs/2506.17145" target="_blank" rel="noopener">alphaXiv</a>
+          <a class="chip" href="https://arxiv.org/abs/2506.17145" target="_blank" rel="noopener">arXiv</a>
+          <a class="chip" href="https://doi.org/10.1016/j.neucom.2025.131883" target="_blank" rel="noopener">DOI</a>
+          <a class="chip" href="https://research.dial.uclouvain.be/items/31cac6aa-ee4d-4ebc-8a1b-f0502be1b102" target="_blank" rel="noopener">UCLouvain repository</a>
+          <a class="chip viz-link" href="#viz-inexact">Interactive figure</a>
+          <button class="chip" type="button" data-bib="bib-neurocomputing">BibTeX</button>
         </div>
-
+        <pre class="bibtex" id="bib-neurocomputing" hidden>@article{vernimmen2026worst,
+  title   = {Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions},
+  author  = {Vernimmen, Pierre and Glineur, Fran{\c{c}}ois},
+  journal = {Neurocomputing},
+  volume  = {660},
+  pages   = {131883},
+  year    = {2026},
+  doi     = {10.1016/j.neucom.2025.131883}
+}</pre>
       </div>
 
+      <h3 class="pub-group">Conference papers</h3>
 
       <div class="item">
-
         <div class="item-title">
-          Tight Convergence Analysis of Exact and Inexact Gradient Methods
-          with Constant and Silver Schedules
+          <a href="https://www.alphaxiv.org/abs/2506.09730" target="_blank" rel="noopener">
+            Empirical and computer-aided robustness analysis of long-step and
+            accelerated methods in smooth convex optimization
+          </a>
         </div>
+        <div class="item-meta">
+          Pierre Vernimmen and François Glineur · MCO 2025, Metz · Lecture Notes in
+          Networks and Systems, vol. 1688, pp. 354–366, Springer, 2026
+        </div>
+        <p class="takeaway">
+          In theory, long-step and accelerated methods are not robust to relative
+          gradient errors. A shortening factor restores good guarantees, and in
+          experiments the accelerated methods hold up better than expected.
+        </p>
+        <div class="chips">
+          <a class="chip primary" href="https://www.alphaxiv.org/abs/2506.09730" target="_blank" rel="noopener">alphaXiv</a>
+          <a class="chip" href="https://arxiv.org/abs/2506.09730" target="_blank" rel="noopener">arXiv</a>
+          <a class="chip" href="https://doi.org/10.1007/978-3-032-08381-4_28" target="_blank" rel="noopener">DOI</a>
+          <a class="chip" href="https://research.dial.uclouvain.be/handle/2078.5/262502" target="_blank" rel="noopener">UCLouvain repository</a>
+          <button class="chip" type="button" data-bib="bib-mco">BibTeX</button>
+        </div>
+        <pre class="bibtex" id="bib-mco" hidden>@inproceedings{vernimmen2026empirical,
+  title     = {Empirical and Computer-Aided Robustness Analysis of Long-Step and Accelerated Methods in Smooth Convex Optimization},
+  author    = {Vernimmen, Pierre and Glineur, Fran{\c{c}}ois},
+  booktitle = {Modelling, Computation and Optimization in Information Systems and Management Sciences (MCO 2025)},
+  editor    = {Le Thi, Hoai An and Pham Dinh, Tao and Le, Hoai Minh},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {1688},
+  pages     = {354--366},
+  publisher = {Springer},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-08381-4_28}
+}</pre>
+      </div>
 
+      <div class="item">
+        <div class="item-title">
+          <a href="https://www.esann.org/sites/default/files/proceedings/2024/ES2024-171.pdf" target="_blank" rel="noopener">
+            Convergence analysis of an inexact gradient method on smooth convex
+            functions
+          </a>
+        </div>
+        <div class="item-meta">
+          Pierre Vernimmen and François Glineur · ESANN 2024, Brugge · pp. 125–130
+        </div>
+        <p class="takeaway">
+          Where this line of work started: gradient descent with relatively
+          inexact gradients on smooth convex functions.
+        </p>
+        <div class="chips">
+          <a class="chip primary" href="https://www.esann.org/sites/default/files/proceedings/2024/ES2024-171.pdf" target="_blank" rel="noopener">Proceedings PDF</a>
+          <a class="chip" href="https://dial.uclouvain.be/pr/boreal/object/boreal%3A293029" target="_blank" rel="noopener">UCLouvain repository</a>
+          <button class="chip" type="button" data-bib="bib-esann">BibTeX</button>
+        </div>
+        <pre class="bibtex" id="bib-esann" hidden>@inproceedings{vernimmen2024convergence,
+  title     = {Convergence analysis of an inexact gradient method on smooth convex functions},
+  author    = {Vernimmen, Pierre and Glineur, Fran{\c{c}}ois},
+  booktitle = {Proceedings of the 32nd European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN 2024)},
+  pages     = {125--130},
+  year      = {2024}
+}</pre>
+      </div>
+
+      <h3 class="pub-group">Thesis</h3>
+
+      <div class="item">
+        <div class="item-title">
+          <a href="https://thesis.dial.uclouvain.be/server/api/core/bitstreams/9c36d7be-3432-44bc-b8ff-a8ff0c121187/content" target="_blank" rel="noopener">
+            Tight convergence analysis of exact and inexact gradient methods
+            with constant and silver schedules
+          </a>
+        </div>
         <div class="item-meta">
           Master’s thesis · UCLouvain, 2024 · Supervisor: François Glineur
         </div>
-
-        <p>
-          My master’s thesis, focused on tight convergence guarantees for exact
-          and inexact gradient methods with constant and silver step-size
-          schedules.
+        <p class="takeaway">
+          Tight convergence guarantees for exact and inexact gradient methods with
+          constant and silver step-size schedules.
         </p>
-
-        <div class="item-links">
-
-          <a
-            href="https://thesis.dial.uclouvain.be/server/api/core/bitstreams/9c36d7be-3432-44bc-b8ff-a8ff0c121187/content"
-            target="_blank"
-            rel="noopener"
-          >
-            Thesis PDF
-          </a>
-
+        <div class="chips">
+          <a class="chip primary" href="https://thesis.dial.uclouvain.be/server/api/core/bitstreams/9c36d7be-3432-44bc-b8ff-a8ff0c121187/content" target="_blank" rel="noopener">Thesis PDF</a>
+          <button class="chip" type="button" data-bib="bib-thesis">BibTeX</button>
         </div>
-
+        <pre class="bibtex" id="bib-thesis" hidden>@mastersthesis{vernimmen2024tight,
+  title  = {Tight Convergence Analysis of Exact and Inexact Gradient Methods with Constant and Silver Schedules},
+  author = {Vernimmen, Pierre},
+  school = {UCLouvain},
+  year   = {2024},
+  note   = {Supervisor: Fran{\c{c}}ois Glineur}
+}</pre>
       </div>
 
+      <p class="small-note pub-note">
+        Papers open on alphaXiv, where you can read them and ask questions or
+        comment directly on the text; the arXiv, DOI and repository versions are
+        linked next to each one. I do not host separate local copies here: it keeps
+        the page cleaner and avoids versioning and copyright headaches.
+      </p>
 
-      <p class="small-note">
-        I usually link to the DOI, arXiv, proceedings, or institutional
-        repository rather than hosting separate local copies of papers here.
-        It keeps the page cleaner, and it avoids versioning and copyright
-        headaches.
+    </section>
+
+
+    <!-- TALKS & SERVICE -->
+    <section id="talks">
+
+      <h2>
+        Talks, posters &amp; service
+      </h2>
+
+      <!-- To add slides to a talk: <a href="slides/europt2026.pdf">slides</a> -->
+      <ul class="dated">
+
+        <li>
+          <time datetime="2026-12-11">Dec 2026</time>
+          <div>
+            <a href="https://neurips.cc/virtual/2026/workshop/137528" target="_blank" rel="noopener"><strong>OPT 2026</strong></a>,
+            NeurIPS workshop on Optimization for Machine Learning, Sydney, Australia
+            <div class="what">Poster · Can acceleration in gradient-norm minimization be anytime? Sharp last-iterate limits in smooth convex optimization</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2026-11-17">Nov 2026</time>
+          <div>
+            <a href="https://fondation-hadamard.fr/en/our-programs/thematic-programs/pgmohome/pgmodays/" target="_blank" rel="noopener"><strong>PGMO Days 2026</strong></a>,
+            Palaiseau, France
+            <div class="what">Can acceleration in gradient-norm minimization be anytime? Sharp last-iterate limits in smooth convex optimization</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2026-07-08">Jul 2026</time>
+          <div>
+            <a href="https://www.jku.at/en/institute-of-business-analytics-and-technology-transformation/conference-europt-2026/" target="_blank" rel="noopener"><strong>EUROPT 2026</strong></a>,
+            Linz, Austria
+            <div class="what">Optimizing gradient descent: step-size design through bounded-distance PEPs</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2026-06-02">Jun 2026</time>
+          <div>
+            <a href="https://www.siam.org/conferences-events/past-event-archive/op26/" target="_blank" rel="noopener"><strong>SIAM Conference on Optimization (OP26)</strong></a>,
+            Edinburgh, UK
+            <div class="what">Optimizing gradient descent: step-size design through bounded-distance PEPs</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2025-06-29">Jun 2025</time>
+          <div>
+            <a href="https://europt2025.org/" target="_blank" rel="noopener"><strong>EUROPT 2025</strong></a>,
+            Southampton, UK
+            <div class="what">Computer-aided analysis of relatively inexact gradient descent in smooth convex optimization</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2025-06-04">Jun 2025</time>
+          <div>
+            <a href="https://mco2025.event.univ-lorraine.fr/" target="_blank" rel="noopener"><strong>MCO 2025</strong></a>,
+            Metz, France
+            <div class="what">Empirical and computer-aided robustness analysis of long-step and accelerated methods in smooth convex optimization</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2024-10-09">Oct 2024</time>
+          <div>
+            <a href="https://www.esann.org/esann24programme" target="_blank" rel="noopener"><strong>ESANN 2024</strong></a>,
+            Brugge, Belgium
+            <div class="what">Convergence analysis of an inexact gradient method on smooth convex functions</div>
+          </div>
+        </li>
+
+      </ul>
+
+      <h3>
+        Service
+      </h3>
+
+      <p>
+        Reviewer for
+        <a href="https://pubsonline.informs.org/journal/moor" target="_blank" rel="noopener">Mathematics of Operations Research</a>.
       </p>
 
     </section>
@@ -967,16 +1636,86 @@
         plotted, interpreted, and debugged without too much suffering.
       </p>
 
-      <ul>
+      <h3>
+        As a teaching assistant (since 2024)
+      </h3>
+
+      <ul class="dated">
 
         <li>
-          Optimization courses and exercise sessions at bachelor and master
-          level.
+          <time>2024–2027</time>
+          <div>
+            <strong>LINMA2471</strong> Optimization Models and Methods 2
+            <div class="what">Graduate course · exercise sessions and projects (2024–25, 2025–26, 2026–27)</div>
+          </div>
         </li>
 
         <li>
-          Student projects involving mathematical modeling, linear programming,
-          and numerical optimization.
+          <time>2025–2027</time>
+          <div>
+            <strong>LINMA1702</strong> Optimization Models and Methods 1
+            <div class="what">Undergraduate course · project supervision (2025–26, 2026–27)</div>
+          </div>
+        </li>
+
+        <li>
+          <time datetime="2025-10">Oct 2025</time>
+          <div>
+            <strong>Graduate school in optimization</strong> · Stochastic variance-reduced
+            optimization algorithms and applications to federated learning
+            <div class="what">
+              Exercise sessions with
+              <a href="https://github.com/Verpierre/SOCN-course-on-Variance-Reduction" target="_blank" rel="noopener">coding exercises on GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <time>2024–2025</time>
+          <div>
+            <strong>LEPL1106</strong> Signals and Systems
+            <div class="what">Undergraduate course · coordinated the tutors and homework assignments</div>
+          </div>
+        </li>
+
+      </ul>
+
+      <h3>
+        As a student tutor (2022–2024)
+      </h3>
+
+      <ul class="dated">
+
+        <li>
+          <time>2022–2024</time>
+          <div>
+            <strong>LEPL1106</strong> Signals and Systems
+            <div class="what">Exercise sessions and homework grading</div>
+          </div>
+        </li>
+
+        <li>
+          <time>2022–2024</time>
+          <div>
+            <strong>LEPL1102</strong> Calculus 1
+            <div class="what">Exercise sessions</div>
+          </div>
+        </li>
+
+        <li>
+          <time>2023–2024</time>
+          <div>
+            <strong>LINMA1702</strong> Optimization Models and Methods 1
+            <div class="what">Exercise sessions</div>
+          </div>
+        </li>
+
+        <li>
+          <time>2022–2023</time>
+          <div>
+            <strong>LINFO1113</strong> Numerical Algorithms
+            <div class="what">Exercise sessions</div>
+          </div>
         </li>
 
       </ul>
@@ -1002,7 +1741,7 @@
           <p>
             UCLouvain<br />
             Institute of Information and Communication Technologies,
-            Electronics and Applied Mathematics<br />
+            Electronics and Applied Mathematics (ICTEAM)<br />
             Louvain-la-Neuve, Belgium
           </p>
 
@@ -1016,42 +1755,24 @@
           </h3>
 
           <p>
-
             Email:
-            <a href="mailto:pierre.vernimmen@uclouvain.be">
-              pierre.vernimmen@uclouvain.be
-            </a>
+            <a href="mailto:pierre.vernimmen@uclouvain.be">pierre.vernimmen@uclouvain.be</a>
             <br />
 
             Google Scholar:
-            <a
-              href="https://scholar.google.com/citations?user=hHmbq3EAAAAJ&hl=fr"
-              target="_blank"
-              rel="noopener"
-            >
-              Pierre Vernimmen
-            </a>
+            <a href="https://scholar.google.com/citations?user=hHmbq3EAAAAJ&amp;hl=fr" target="_blank" rel="noopener">Pierre Vernimmen</a>
+            <br />
+
+            alphaXiv:
+            <a href="https://www.alphaxiv.org/@pierre-vernimmen" target="_blank" rel="noopener">@pierre-vernimmen</a>
             <br />
 
             ORCID:
-            <a
-              href="https://orcid.org/0009-0004-9578-6823"
-              target="_blank"
-              rel="noopener"
-            >
-              0009-0004-9578-6823
-            </a>
+            <a href="https://orcid.org/0009-0004-9578-6823" target="_blank" rel="noopener">0009-0004-9578-6823</a>
             <br />
 
             GitHub:
-            <a
-              href="https://github.com/Verpierre"
-              target="_blank"
-              rel="noopener"
-            >
-              Verpierre
-            </a>
-
+            <a href="https://github.com/Verpierre" target="_blank" rel="noopener">Verpierre</a>
           </p>
 
         </div>
@@ -1069,30 +1790,56 @@
     <div class="footer-content">
 
       <div>
-        Last updated: August 2026. Built with plain HTML and CSS,
-        hosted with GitHub Pages.
+        Last updated: November 2026. Built with plain HTML, CSS and a little
+        JavaScript, hosted with GitHub Pages.
       </div>
 
-
       <div class="flag-counter">
-
-        <a
-          href="https://info.flagcounter.com/QrRB"
-          target="_blank"
-          rel="noopener"
-        >
+        <a href="https://info.flagcounter.com/QrRB" target="_blank" rel="noopener">
           <img
             src="https://s01.flagcounter.com/count/QrRB/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/"
             alt="Flag Counter"
-            border="0"
           />
         </a>
-
       </div>
 
     </div>
 
   </footer>
+
+
+  <!-- BibTeX toggles -->
+  <script>
+    document.querySelectorAll("[data-bib]").forEach(function (button) {
+      var block = document.getElementById(button.dataset.bib);
+      if (!block) return;
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", block.id);
+
+      var copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "chip copy";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", function () {
+        var text = block.firstChild.textContent;
+        var done = function () {
+          copy.textContent = "Copied";
+          setTimeout(function () { copy.textContent = "Copy"; }, 1500);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+      });
+      block.appendChild(copy);
+
+      button.addEventListener("click", function () {
+        var open = block.hidden;
+        block.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+      });
+    });
+  </script>
+
+  <script src="visuals/pep-data.js" defer></script>
+  <script src="visuals/visuals.js" defer></script>
 
 </body>
 </html>
